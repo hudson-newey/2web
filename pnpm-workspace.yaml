@@ -14,7 +14,6 @@ onlyBuiltDependencies:
   - esbuild
 
 allowBuilds:
-  '@parcel/watcher': set this to true or false
   '@swc/core': set this to true or false
   '@vscode/vsce-sign': set this to true or false
   esbuild: set this to true or false
