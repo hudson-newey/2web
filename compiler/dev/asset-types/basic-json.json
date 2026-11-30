@@ -1,0 +1,8 @@
+{
+  "stringKey": "this is a test",
+  "numberKey": 52,
+  "arrayObj": [12, 22, "asd", { "aa": "bb" }],
+  "nestedObject": {
+    "numberKey": 52
+  }
+}

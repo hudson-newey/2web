@@ -23,8 +23,6 @@ func Build() bool {
 		cli.PrintWarning("'--dev-tools' is being used with '--production'")
 	}
 
-	cli.PrintBuildLog(args.InputPath)
-
 	inputPath, err := os.Stat(args.InputPath)
 	if err != nil {
 		pathError := models.NewError(err.Error(), args.InputPath, lexer.Position{})
@@ -36,10 +34,10 @@ func Build() bool {
 
 	// If the output path already exists, delete the output path so that there
 	// are no stale files.
-	if _, err := os.Stat(args.OutputPath); err != os.ErrNotExist {
-		// TODO: This has been disabled because it doesn't work with Vite HMR
-		// os.RemoveAll(*args.OutputPath)
-	}
+	// TODO: This has been disabled because it doesn't work with Vite HMR
+	// if _, err := os.Stat(args.OutputPath); err != os.ErrNotExist {
+	//   os.RemoveAll(*args.OutputPath)
+	// }
 
 	// Print out the "starting compilation" message after we have confirmed that
 	// the build command is constructed correctly.
@@ -58,8 +56,8 @@ func Build() bool {
 		// recursively find all children of the input directory
 		indexedPages := indexPages(args.InputPath)
 
-		for _, filePath := range indexedPages {
-			AddCompilationStep(filePath)
+		for i := range indexedPages {
+			AddCompilationStep(indexedPages[i])
 		}
 
 		buildPool.Wait()

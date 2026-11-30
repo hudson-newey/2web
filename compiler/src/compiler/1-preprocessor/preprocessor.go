@@ -4,8 +4,6 @@ import (
 	"hudson-newey/2web/src/content/assets"
 	"hudson-newey/2web/src/content/html"
 	"hudson-newey/2web/src/content/markdown"
-	"hudson-newey/2web/src/content/txt"
-	"hudson-newey/2web/src/content/xml"
 )
 
 func ProcessStaticSite(filePath string, content string, expandPartials bool) string {
@@ -20,9 +18,7 @@ func ProcessStaticSite(filePath string, content string, expandPartials bool) str
 		ssgResult = markdownFile.ToHtml().Content
 	}
 
-	if assets.IsMarkupFile(filePath) &&
-		!xml.IsXmlFile(filePath) &&
-		!txt.IsTxtFile(filePath) {
+	if assets.IsPageFile(filePath) {
 
 		// Before we expand the HTML partials, we need to expand the layouts because
 		// the layout may contain the doctype, html, head, and body tags that would

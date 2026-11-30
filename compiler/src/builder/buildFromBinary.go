@@ -11,7 +11,7 @@ func buildFromBinary(
 	data []byte,
 	isFullPage bool,
 ) (page.Page, bool) {
-	if assets.ShouldUseAssetPassthrough(inputPath) {
+	if assets.IsStaticAsset(inputPath) {
 		return buildStaticAsset(inputPath, data)
 	}
 

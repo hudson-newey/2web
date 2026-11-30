@@ -3,22 +3,14 @@ package assets
 import (
 	"hudson-newey/2web/src/content/html"
 	"hudson-newey/2web/src/content/markdown"
-	"hudson-newey/2web/src/content/txt"
-	"hudson-newey/2web/src/content/xml"
 )
 
-func IsMarkupFile(filePath string) bool {
-	return html.IsHtmlFile(filePath) ||
-		markdown.IsMarkdownFile(filePath) ||
+// An entry point (webpage) for a user navigation.
+// These pages are indexable and will be visitable in the final build.
+func IsPageFile(filePath string) bool {
+	if IsComponent(filePath) {
+		return false
+	}
 
-		ShouldUseAssetPassthrough(filePath) ||
-
-		// Most browsers can render xml natively, therefore, we treat them as markup
-		// files.
-		xml.IsXmlFile(filePath) ||
-
-		// Most browsers treat .txt files as plain text, meaning that they can be
-		// rendered natively.
-		// Therefore, I treat them as markup files.
-		txt.IsTxtFile(filePath)
+	return html.IsHtmlFile(filePath) || markdown.IsMarkdownFile(filePath)
 }
