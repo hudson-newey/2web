@@ -60,20 +60,15 @@ func (model *Page) AddScript(jsFile *javascript.JSFile) {
 	// Note that we include new line character after every import to make them
 	// easier to read in a development environment.
 	// These new line characters will be removed when building for production.
-	injectedContent := ""
-	if jsFile.IsLazy() {
-		// type="module" is automatically deferred.
-		injectedContent = fmt.Sprintf(`<script type="module" src="%s"></script>%s`, jsFile.FileName(), "\n")
-	} else {
-		// Note that the script is still deferred because it is using type="module"
-		// I have purposely done this so that the programmer doesn't have to deal
-		// with differing import formats when using eager/lazy scripting.
-		// Eager/lazy loading should be an implementation detail transparent to the
-		// programmer.
-		// This also allows the user to reference DOM elements in their scripts
-		// without any iife or any other related hackery.
-		injectedContent = fmt.Sprintf(`<script type="module" src="%s"></script>%s`, jsFile.FileName(), "\n")
-	}
+	//
+	// Note that the script is still deferred because it is using type="module"
+	// I have purposely done this so that the programmer doesn't have to deal
+	// with differing import formats when using eager/lazy scripting.
+	// Eager/lazy loading should be an implementation detail transparent to the
+	// programmer.
+	// This also allows the user to reference DOM elements in their scripts
+	// without any iife or any other related hackery.
+	injectedContent := fmt.Sprintf(`<script type="module" src="%s"></script>%s`, jsFile.FileName(), "\n")
 
 	// While normal (non-module type) scripts block DOM AST construction, because
 	// 2Web uses async + module type scripts, execution is deferred until the DOM
