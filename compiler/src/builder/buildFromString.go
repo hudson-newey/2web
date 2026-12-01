@@ -1,6 +1,7 @@
 package builder
 
 import (
+	"errors"
 	"hudson-newey/2web/src/cli"
 	preprocessor "hudson-newey/2web/src/compiler/1-preprocessor"
 	lexer "hudson-newey/2web/src/compiler/2-lexer"
@@ -14,7 +15,7 @@ import (
 	"hudson-newey/2web/src/content/page"
 )
 
-func buildFromString(inputPath string, data string, isFullPage bool) (page.Page, bool) {
+func buildFromString(inputPath string, data string, isFullPage bool) (page.Page, error) {
 	args := cli.GetArgs()
 
 	// 1. Preprocess
@@ -43,17 +44,19 @@ func buildFromString(inputPath string, data string, isFullPage bool) (page.Page,
 	// 5. Template (write result)
 	compiledPage := templating.Compile(inputPath, ast)
 
+	if args.HasDevTools {
+		compiledPage.Html.Content = devtools.InjectDevTools(compiledPage.Html.Content)
+	}
+
 	isErrorFree := compiledPage.Errors.IsErrorFree()
 	if !isErrorFree {
 		compiledPage.Html.Content = documentErrors.InjectErrors(
 			compiledPage.Html.Content,
 			compiledPage.Errors.Errors,
 		)
+
+		return compiledPage, errors.New("Compiler error")
 	}
 
-	if args.HasDevTools {
-		compiledPage.Html.Content = devtools.InjectDevTools(compiledPage.Html.Content)
-	}
-
-	return compiledPage, isErrorFree
+	return compiledPage, nil
 }

@@ -5,7 +5,7 @@ import (
 	"hudson-newey/2web/src/content/page"
 )
 
-func BuildToPage(inputPath string, isFullPage bool) (page.Page, bool) {
+func BuildToPage(inputPath string, isFullPage bool) (page.Page, error) {
 	data := getContent(inputPath)
 
 	if assets.IsStaticAsset(inputPath) {

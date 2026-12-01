@@ -10,7 +10,7 @@ func buildFromBinary(
 	inputPath string,
 	data []byte,
 	isFullPage bool,
-) (page.Page, bool) {
+) (page.Page, error) {
 	if assets.IsStaticAsset(inputPath) {
 		return buildStaticAsset(inputPath, data)
 	}
@@ -18,14 +18,14 @@ func buildFromBinary(
 	compiledPage := page.NewPage()
 	compiledPage.Html.AddContent("[Unsupported Binary Format]")
 
-	return compiledPage, false
+	return compiledPage, nil
 }
 
-func buildStaticAsset(inputPath string, data []byte) (page.Page, bool) {
+func buildStaticAsset(inputPath string, data []byte) (page.Page, error) {
 	pageModel := page.NewPage()
 	var file content.BinaryFile = assets.FromContent(inputPath, data)
 
 	pageModel.AddAsset(&file)
 
-	return pageModel, true
+	return pageModel, nil
 }

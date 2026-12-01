@@ -15,6 +15,10 @@ import (
 // You should only enter this state if a non-recoverable error has occurred,
 // E.g. a missing dependency, or a major internal failure.
 func HardError(message string) {
+	if GetArgs().IgnoreErrors {
+		return
+	}
+
 	// Add a double new line so that the error messages are emphasized in the
 	// compiler logs.
 	fmt.Println()

@@ -37,18 +37,16 @@ func compileAndWritePage(inputPath string, outputPath string) {
 		}
 	}
 
-	compiledPage, success := BuildToPage(inputPath, true)
-
-	if !success && production && !args.IgnoreErrors {
+	compiledPage, err := BuildToPage(inputPath, true)
+	if err != nil && production {
 		// Compiler errors should not be ignored in production builds, otherwise, we
 		// start shipping compiler errors to end users, which does not look good.
 		cli.HardError("Build failed for " + inputPath)
-		return
 	}
 
 	compiledPage.WriteHtml(outputPath)
 
-	if success {
+	if err == nil {
 		if cacheDisabled {
 			cli.PrintBuildLog("\t- " + inputPath)
 		} else {
