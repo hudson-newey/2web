@@ -4,12 +4,6 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/hudson-newey/2web-cli/src/builders/build"
-	devserver "github.com/hudson-newey/2web-cli/src/builders/devServer"
-	"github.com/hudson-newey/2web-cli/src/builders/format"
-	"github.com/hudson-newey/2web-cli/src/builders/lint"
-	"github.com/hudson-newey/2web-cli/src/builders/test"
-	"github.com/hudson-newey/2web-cli/src/deploy"
 	"github.com/hudson-newey/2web-cli/src/packages"
 	"github.com/hudson-newey/2web/_shared/logger"
 )
@@ -45,64 +39,35 @@ func ProcessInvocation(args []string) {
 		logger.PrintWarning("you are running the 2web cli in a directory that does not have a package.json. This may result in unpredictable state.")
 	}
 
-	if command == "generate" || command == "g" {
+	switch command {
+	case "generate", "g":
 		generateCommand(programName, command, args)
-		return
-	}
-
-	if command == "template" || command == "t" {
+	case "template", "t":
 		templateCommand(programName, command, args)
-		return
-	}
-
-	if command == "install" || command == "i" {
+	case "install", "i":
 		installCommand(programName, command, args)
-		return
-	}
-
-	if command == "doctor" {
+	case "doctor":
 		doctorCommand(programName, command, args)
-		return
-	}
-
-	if command == "database" || command == "db" {
+	case "database", "db":
 		dbCommand(programName, command, args)
-		return
+	case "serve", "s":
+		serveCommand(args)
+	case "build", "b":
+		buildCommand(args)
+	case "lint", "l":
+		lintCommand(args)
+	case "format", "f":
+		formatCommand(args)
+	case "test":
+		testCommand(args)
+	case "deploy":
+		deployCommand(programName, command, args)
+	default:
+		printUnknownCommand(command)
 	}
+}
 
-	// We pass the commands into the "serve" builder because we support specifying
-	// a path to serve as the third optional argument.
-	// If not specified, the "./src/" directory will be the target.
-	if command == "serve" || command == "s" {
-		devserver.ServeSolution(args)
-		return
-	}
-
-	if command == "build" || command == "b" {
-		build.BuildSolution(args)
-		return
-	}
-
-	if command == "lint" || command == "l" {
-		lint.LintSolution(args)
-		return
-	}
-
-	if command == "format" || command == "f" {
-		format.FormatSolution(args)
-		return
-	}
-
-	if command == "test" {
-		test.TestSolution(args)
-		return
-	}
-
-	if command == "deploy" {
-		deploy.DeploySolution(programName, command, args)
-		return
-	}
-
+func printUnknownCommand(command string) {
 	errorMsg := fmt.Sprintf("unrecognized command: '%s'", command)
 	logger.PrintError(errorMsg)
 }
