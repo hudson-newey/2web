@@ -23,9 +23,9 @@ func buildFromBinary(
 
 func buildStaticAsset(inputPath string, data []byte) (page.Page, bool) {
 	pageModel := page.NewPage()
-	var pdfModel content.BinaryFile = assets.FromContent(inputPath, data)
+	var file content.BinaryFile = assets.FromContent(inputPath, data)
 
-	pageModel.AddAsset(&pdfModel)
+	pageModel.AddAsset(&file)
 
 	return pageModel, true
 }
