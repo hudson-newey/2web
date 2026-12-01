@@ -5,17 +5,18 @@ import (
 	debugjson "hudson-newey/2web/src/site/debug.json"
 	robotstxt "hudson-newey/2web/src/site/robots.txt"
 	sitemapxml "hudson-newey/2web/src/site/sitemap.xml"
+	"slices"
 )
 
 func AfterAll() {
 	paths := GetSitePaths()
 
-	containsSitemap := pathsContain(paths, "sitemap.xml")
+	containsSitemap := slices.Contains(paths, "sitemap.xml")
 	if !containsSitemap {
 		sitemapxml.GenerateSitemap(paths)
 	}
 
-	containsRobotsTxt := pathsContain(paths, "robots.txt")
+	containsRobotsTxt := slices.Contains(paths, "robots.txt")
 	if !containsRobotsTxt {
 		robotstxt.GenerateRobotsTxt()
 	}
@@ -29,14 +30,4 @@ func AfterAll() {
 
 func BeforeEach(outputPath string) {
 	registerSitePage(outputPath)
-}
-
-func pathsContain(paths []string, target string) bool {
-	for _, path := range paths {
-		if path == target {
-			return true
-		}
-	}
-
-	return false
 }
