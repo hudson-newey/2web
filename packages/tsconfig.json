@@ -16,6 +16,7 @@
     "_shared/**/*"
   ],
   "compilerOptions": {
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "types": ["deno"]
   }
 }

@@ -1,0 +1,14 @@
+{
+    "entryPoints": [
+        "animations/index.ts",
+        "iron/index.ts",
+        "named-strings/index.ts",
+        "pre-fetcher/index.ts",
+        "route-guards/index.ts",
+        "signals/index.ts",
+        "ssr/index.ts",
+        "2js/index.ts",
+
+        "typescript/index.ts",
+    ]
+}
