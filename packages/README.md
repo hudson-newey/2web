@@ -9,6 +9,7 @@ A collection of packages to enhance your 2web application
 | [named-strings](named-strings/README.md)       | 🔧    |
 | [pre-fetcher](pre-fetcher/README.md)           | 🔧    |
 | [route-guards](route-guards/README.md)         | 🔧    |
+| [std-utils](std-utils/README.md)               | 🔧    |
 | [ssr](ssr/README.md)                           | 🔧    |
 | [typescript](typescript/README.md)             | 🔧    |
 | [2js](2js/README.md)                           | 🔧    |

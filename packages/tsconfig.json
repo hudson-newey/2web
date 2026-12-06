@@ -8,15 +8,16 @@
     "pre-fetcher/**/*",
     "route-guards/**/*",
     "signals/**/*",
+    "std-utils/**/*",
     "ssr/**/*",
     "2js/**/*",
 
     "typescript/**/*",
     "vite-plugin/**/*",
-    "_shared/**/*"
+    "_shared/**/*",
   ],
   "compilerOptions": {
     "allowImportingTsExtensions": true,
-    "types": ["deno"]
-  }
+    "types": ["deno"],
+  },
 }

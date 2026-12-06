@@ -9,6 +9,7 @@ export * from "./iron/index.ts";
 export * from "./named-strings/index.ts";
 export * from "./pre-fetcher/index.ts";
 export * from "./route-guards/index.ts";
+export * from "./std-utils/index.ts";
 export * from "./ssr/index.ts";
 export * from "./typescript/index.ts";
 export * from "./2js/index.ts";

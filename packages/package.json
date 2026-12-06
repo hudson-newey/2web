@@ -53,6 +53,10 @@
       "import": "./dist/ssr.js",
       "types": "./dist/ssr/index.d.ts"
     },
+    "./std-utils": {
+      "import": "./dist/std-utils.js",
+      "types": "./dist/std-utils/index.d.ts"
+    },
     "./typescript": {
       "import": "./dist/typescript.js",
       "types": "./dist/typescript/index.d.ts"
