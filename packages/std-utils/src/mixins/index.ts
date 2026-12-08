@@ -1,1 +1,1 @@
-export * from "./withToJson";
+export * from "./withStringify";
