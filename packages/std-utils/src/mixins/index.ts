@@ -1,1 +1,1 @@
-export * from "./withStringify";
+export * from "./withStringify.ts";

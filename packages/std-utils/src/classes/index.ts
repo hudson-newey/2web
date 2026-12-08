@@ -1,1 +1,1 @@
-export * from "./dataModel";
+export * from "./dataModel.ts";
