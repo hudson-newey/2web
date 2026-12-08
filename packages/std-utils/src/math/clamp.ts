@@ -1,11 +1,11 @@
 import { assert } from "../../../iron";
 
-type ClampOptions =
+type ClampParams =
   | { readonly min: number; readonly max?: undefined }
   | { readonly min?: undefined; readonly max: number }
   | { readonly min: number; readonly max: number };
 
-export function clamp(value: number, options: ClampOptions): number {
+export function clamp(value: number, options: ClampParams): number {
   const { min, max } = options;
   if (min === undefined) {
     return Math.min(value, max);
