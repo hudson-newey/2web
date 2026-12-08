@@ -12,3 +12,9 @@ export type UniqueArray<T extends readonly unknown[]> =
       ? never
       : readonly [Head, ...UniqueArray<Tail>]
     : T;
+
+/**
+ * @summary
+ * An array with at least 1 item.
+ */
+export type PopulatedArray<T = unknown> = [T, ...T[]];
