@@ -1,5 +1,6 @@
+import type { MaybeAsync } from "../../typescript";
+
 type RedirectLocation = Parameters<Location["replace"]>[0];
-type MaybeAsync<T> = T | Promise<T>;
 
 /**
  * @returns undefined - If the route guard was successful

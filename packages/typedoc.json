@@ -8,6 +8,7 @@
     "signals/index.ts",
     "std-utils/index.ts",
     "ssr/index.ts",
+    "state/index.ts",
     "2js/index.ts",
 
     "typescript/index.ts"

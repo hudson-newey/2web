@@ -20,6 +20,7 @@ export default defineConfig({
         "route-guards": "./route-guards/index.ts",
         "std-utils": "./std-utils/index.ts",
         ssr: "./ssr/index.ts",
+        state: "./state/index.ts",
         typescript: "./typescript/index.ts",
         "2js": "./2js/index.ts",
       },

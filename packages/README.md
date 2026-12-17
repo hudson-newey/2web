@@ -11,6 +11,7 @@ A collection of packages to enhance your 2web application
 | [route-guards](route-guards/README.md)         | 🔧    |
 | [std-utils](std-utils/README.md)               | 🔧    |
 | [ssr](ssr/README.md)                           | 🔧    |
+| [state](state/README.md)                       | 🔧    |
 | [typescript](typescript/README.md)             | 🔧    |
 | [2js](2js/README.md)                           | 🔧    |
 | [vite-plugin](vite-plugin/README.md)           | 🔧    |

@@ -1,3 +1,5 @@
+import type { MaybeAsync } from "../../../typescript";
+
 export interface WaitOptions {
   catch?: (error: unknown) => unknown;
 }
@@ -10,7 +12,7 @@ export interface WaitOptions {
  * this cannot be easily used with the `await` keyword.
  */
 export async function wait<T>(
-  fn: () => T | Promise<T>,
+  fn: () => MaybeAsync<T>,
   options: WaitOptions = {}
 ): Promise<
   ReturnType<typeof fn> | ReturnType<NonNullable<WaitOptions["catch"]>>
