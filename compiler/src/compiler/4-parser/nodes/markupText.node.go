@@ -2,9 +2,9 @@ package nodes
 
 import (
 	lexer "hudson-newey/2web/src/compiler/2-lexer"
+	"hudson-newey/2web/src/content/component"
 	"hudson-newey/2web/src/content/css"
 	"hudson-newey/2web/src/content/javascript"
-	"hudson-newey/2web/src/content/page"
 	twoscript "hudson-newey/2web/src/content/twoScript"
 )
 
@@ -31,7 +31,7 @@ func (m *markupTextNode) MarkupContent() string {
 	return m.content
 }
 
-func (m *markupTextNode) Content(page *page.Page, _ast AbstractSyntaxTree) NodeContent {
+func (m *markupTextNode) Content(page *component.Page, _ast AbstractSyntaxTree) NodeContent {
 	return NodeContent{
 		HtmlContent:      page.Html,
 		JsContent:        javascript.NewJsFile(),

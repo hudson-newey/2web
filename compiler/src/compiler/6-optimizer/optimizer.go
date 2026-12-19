@@ -5,10 +5,10 @@ import (
 	"hudson-newey/2web/src/compiler/6-optimizer/assetOptimization"
 	"hudson-newey/2web/src/compiler/6-optimizer/minify"
 	"hudson-newey/2web/src/compiler/6-optimizer/runtimeOptimization"
-	"hudson-newey/2web/src/content/page"
+	"hudson-newey/2web/src/content/component"
 )
 
-func OptimizePage(pageModel *page.Page) {
+func OptimizePage(pageModel *component.Page) {
 	// If we are not doing a production build, don't spend cycles optimizing
 	// code that doesn't need to be highly optimized.
 	args := cli.GetArgs()

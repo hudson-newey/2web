@@ -5,9 +5,9 @@ import (
 	lexer "hudson-newey/2web/src/compiler/2-lexer"
 	"hudson-newey/2web/src/compiler/2-lexer/lexeme"
 	"hudson-newey/2web/src/compiler/4-parser/scanners"
+	"hudson-newey/2web/src/content/component"
 	"hudson-newey/2web/src/content/css"
 	"hudson-newey/2web/src/content/javascript"
-	"hudson-newey/2web/src/content/page"
 	twoscript "hudson-newey/2web/src/content/twoScript"
 	"strings"
 
@@ -70,7 +70,7 @@ func (m *reactiveEventNode) MarkupContent() string {
 	return m.markupContent
 }
 
-func (m *reactiveEventNode) Content(page *page.Page, ast AbstractSyntaxTree) NodeContent {
+func (m *reactiveEventNode) Content(page *component.Page, ast AbstractSyntaxTree) NodeContent {
 	return NodeContent{
 		HtmlContent:      page.Html,
 		JsContent:        javascript.NewJsFile(),

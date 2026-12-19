@@ -3,29 +3,27 @@ package builder
 import (
 	"hudson-newey/2web/src/content"
 	"hudson-newey/2web/src/content/assets"
-	"hudson-newey/2web/src/content/page"
+	"hudson-newey/2web/src/content/component"
 )
 
-func buildFromBinary(
-	inputPath string,
-	data []byte,
-	isFullPage bool,
-) (page.Page, error) {
+// Wraps a static asset (wasm, pdf, txt, xml, json) into a page model so that
+// the asset is copied to the output path when the page is written.
+func buildFromBinary(inputPath string, data []byte) component.Page {
 	if assets.IsStaticAsset(inputPath) {
 		return buildStaticAsset(inputPath, data)
 	}
 
-	compiledPage := page.NewPage()
+	compiledPage := component.NewPage()
 	compiledPage.Html.AddContent("[Unsupported Binary Format]")
 
-	return compiledPage, nil
+	return compiledPage
 }
 
-func buildStaticAsset(inputPath string, data []byte) (page.Page, error) {
-	pageModel := page.NewPage()
+func buildStaticAsset(inputPath string, data []byte) component.Page {
+	pageModel := component.NewPage()
 	var file content.BinaryFile = assets.FromContent(inputPath, data)
 
 	pageModel.AddAsset(&file)
 
-	return pageModel, nil
+	return pageModel
 }

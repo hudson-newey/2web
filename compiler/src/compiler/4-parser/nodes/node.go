@@ -1,10 +1,10 @@
 package nodes
 
 import (
+	"hudson-newey/2web/src/content/component"
 	"hudson-newey/2web/src/content/css"
 	"hudson-newey/2web/src/content/html"
 	"hudson-newey/2web/src/content/javascript"
-	"hudson-newey/2web/src/content/page"
 	twoscript "hudson-newey/2web/src/content/twoScript"
 )
 
@@ -15,7 +15,7 @@ type Node interface {
 	// Basic content that is expanded on the first-pass compilation
 	MarkupContent() string
 	// Second-pass content passing that requires the entire document present
-	Content(page *page.Page, ast AbstractSyntaxTree) NodeContent
+	Content(page *component.Page, ast AbstractSyntaxTree) NodeContent
 	Children() AbstractSyntaxTree
 
 	AddChild(child Node)

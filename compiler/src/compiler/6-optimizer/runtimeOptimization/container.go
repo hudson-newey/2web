@@ -4,13 +4,13 @@ import (
 	"fmt"
 	"hudson-newey/2web/src/cli"
 	"hudson-newey/2web/src/constants"
+	"hudson-newey/2web/src/content/component"
 	"hudson-newey/2web/src/content/css"
 	"hudson-newey/2web/src/content/javascript"
-	"hudson-newey/2web/src/content/page"
 	"strings"
 )
 
-func injectContainerOptimizations(pageModel *page.Page) {
+func injectContainerOptimizations(pageModel *component.Page) {
 	// TODO: Remove the hack: We have a space before the JS element namespace so
 	// that only elements match the replacement target, and not javascript code
 	// that uses the selector.

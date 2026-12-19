@@ -2,10 +2,10 @@ package minify
 
 import (
 	"hudson-newey/2web/src/cli"
-	"hudson-newey/2web/src/content/page"
+	"hudson-newey/2web/src/content/component"
 )
 
-func MinifyPage(pageModel *page.Page) {
+func MinifyPage(pageModel *component.Page) {
 	args := cli.GetArgs()
 
 	// If we are not doing a production build, don't spend cycles optimizing

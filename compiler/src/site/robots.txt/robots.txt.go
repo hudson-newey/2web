@@ -2,7 +2,7 @@ package robotstxt
 
 import (
 	"hudson-newey/2web/src/cli"
-	"hudson-newey/2web/src/content/page"
+	"hudson-newey/2web/src/content/component"
 	"hudson-newey/2web/src/content/txt"
 )
 
@@ -24,8 +24,7 @@ func GenerateRobotsTxt() {
 	// In the 2web content model, pages are the entry points for web browsers.
 	// Therefore, we re-use the same page writing logic to write out the
 	// robots.txt file.
-	pageModel := page.Page{
-		Html: &file,
-	}
+	pageModel := component.NewPage()
+	pageModel.SetHtmlContent(&file)
 	pageModel.WriteHtml(outputFilePath)
 }
