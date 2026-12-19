@@ -8,6 +8,7 @@ import (
 	"hudson-newey/2web/src/content/html"
 	"hudson-newey/2web/src/content/javascript"
 	twoscript "hudson-newey/2web/src/content/twoScript"
+	"hudson-newey/2web/src/filesystem"
 	"strings"
 )
 
@@ -34,10 +35,6 @@ type Page struct {
 
 func (model *Page) SetContent(content string) {
 	model.Html.Content = content
-}
-
-func (model *Page) SetHtmlContent(htmlFile *html.HTMLFile) {
-	model.Html = htmlFile
 }
 
 func (model *Page) AddTwoScript(tsFile *twoscript.TwoScriptFile) {
@@ -112,5 +109,23 @@ func (model *Page) Format() {
 
 	for _, cssFile := range model.Css {
 		cssFile.Format()
+	}
+}
+
+// Writes assets like CSS and JavaScript to their lazy loaded modules
+func (model *Page) WriteAssets(filePath string) {
+	filesystem.WriteFile([]byte(model.Html.Content), filePath)
+
+	for _, file := range model.Css {
+		filesystem.WriteFile([]byte(file.RawContent()), file.OutputPath())
+	}
+
+	for _, file := range model.JavaScript {
+		filesystem.WriteFile([]byte(file.RawContent()), file.OutputPath())
+	}
+
+	for _, file := range model.Assets {
+		derefFile := *file
+		filesystem.WriteFile(derefFile.Data(), derefFile.OutputPath())
 	}
 }

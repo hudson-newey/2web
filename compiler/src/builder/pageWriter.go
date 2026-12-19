@@ -44,7 +44,7 @@ func compileAndWritePage(inputPath string, outputPath string) {
 		cli.HardError("Build failed for " + inputPath)
 	}
 
-	compiledPage.WriteHtml(outputPath)
+	compiledPage.WriteAssets(outputPath)
 
 	if err == nil {
 		if cacheDisabled {

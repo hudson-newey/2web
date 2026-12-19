@@ -1,6 +1,7 @@
 package filesystem
 
 import (
+	"fmt"
 	"hudson-newey/2web/src/cli"
 	"log"
 	"os"
@@ -31,7 +32,15 @@ func WriteFile(content []byte, outputPath string) {
 		outputPath,
 	}
 
-	writeFileSync(job)
+	if cli.GetArgs().ToStdout {
+		writeToStdOut(job)
+	} else {
+		writeFileSync(job)
+	}
+}
+
+func writeToStdOut(job fileJob) {
+	fmt.Println(string(job.Content))
 }
 
 func writeFileSync(job fileJob) {

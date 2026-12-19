@@ -1,6 +1,8 @@
 package html
 
 import (
+	"hudson-newey/2web/src/filesystem"
+
 	"github.com/yosssi/gohtml"
 )
 
@@ -24,4 +26,8 @@ func (model *HTMLFile) AddContent(contentPartial htmlCode) {
 
 func (model *HTMLFile) Format() {
 	model.Content = gohtml.Format(model.Content)
+}
+
+func (m *HTMLFile) WriteAssets(filePath string) {
+	filesystem.WriteFile([]byte(m.Content), filePath)
 }

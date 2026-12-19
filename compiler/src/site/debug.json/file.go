@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"hudson-newey/2web/src/cli"
 	jsonFile "hudson-newey/2web/src/content/json"
-	"hudson-newey/2web/src/content/page"
 	"hudson-newey/2web/src/debugger"
 	"strings"
 )
@@ -13,12 +12,8 @@ func GenerateDebugJson() {
 	file := jsonFile.JsonFile{}
 	file.AddContent(debuggerInfoString())
 
-	pageModel := page.Page{
-		Html: &file,
-	}
-
 	outPath := cli.GetEnvVars().DebugOverride
-	pageModel.WriteHtml(outPath)
+	file.WriteAssets(outPath)
 }
 
 func debuggerInfoString() string {
