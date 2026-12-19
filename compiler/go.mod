@@ -14,7 +14,8 @@ require (
 
 require (
 	github.com/tdewolff/parse/v2 v2.8.14 // indirect
+	github.com/zeebo/xxh3 v1.2.1 // indirect
 	golang.org/x/net v0.57.0 // indirect
-	golang.org/x/sys v0.47.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 	google.golang.org/protobuf v1.36.11 // indirect
 )

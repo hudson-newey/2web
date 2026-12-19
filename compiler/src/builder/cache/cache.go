@@ -1,11 +1,11 @@
 package cache
 
 import (
-	"crypto/sha256"
-	"fmt"
-	"io"
 	"os"
+	"strconv"
 	"time"
+
+	"github.com/zeebo/xxh3"
 )
 
 // TODO: Refactor this a lot better because it is still possible to break this.
@@ -69,15 +69,13 @@ func versionHash() string {
 	}
 
 	exe, _ := os.Executable()
-	f, _ := os.Open(exe)
-	defer f.Close()
+	b, _ := os.ReadFile(exe)
 
-	h := sha256.New()
-	io.Copy(h, f)
+	fileHash := xxh3.Hash(b)
+	formattedHash := strconv.FormatUint(fileHash, 10)
 
-	fileHash := fmt.Sprintf("%x\n", h.Sum(nil))
-	versionHashCache = fileHash
-	return fileHash
+	versionHashCache = formattedHash
+	return formattedHash
 }
 
 func newInOutModKey(
