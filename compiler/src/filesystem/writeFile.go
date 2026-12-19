@@ -31,29 +31,7 @@ func WriteFile(content []byte, outputPath string) {
 		outputPath,
 	}
 
-	if cli.GetArgs().Serial {
-		writeFileSync(job)
-	} else {
-		fileQueue <- job
-	}
-}
-
-func InitFileWriter() {
-	if !cli.GetArgs().Serial {
-		go fileWriterWorker()
-	}
-}
-
-func fileWriterWorker() {
-	// Since we'll be doing a lot of writes, keep this thread alive for the full
-	// duration of the application so that we don't have to keep creating /
-	// destroying the file writer thread.
-	// TODO: Can we use a message-based system instead of spin locking here?
-	for {
-		for job := range fileQueue {
-			writeFileSync(job)
-		}
-	}
+	writeFileSync(job)
 }
 
 func writeFileSync(job fileJob) {
