@@ -1,6 +1,9 @@
 package cache
 
 import (
+	"crypto/sha256"
+	"fmt"
+	"io"
 	"os"
 	"time"
 )
@@ -18,7 +21,8 @@ func IsCached(inputPath string, outputPath string) bool {
 	}
 
 	modTime := inputFileInfo.ModTime()
-	queryKey := newInOutModKey(inputPath, outputPath, modTime)
+	version := versionHash()
+	queryKey := newInOutModKey(version, inputPath, outputPath, modTime)
 
 	conn := dbConnection()
 
@@ -42,7 +46,8 @@ func CacheAsset(inputPath string, outputPath string) {
 	}
 
 	modTime := inputFileInfo.ModTime()
-	cacheKey := newInOutModKey(inputPath, outputPath, modTime)
+	version := versionHash()
+	cacheKey := newInOutModKey(version, inputPath, outputPath, modTime)
 
 	conn := dbConnection()
 
@@ -56,6 +61,30 @@ func CacheAsset(inputPath string, outputPath string) {
 	}
 }
 
-func newInOutModKey(inputPath string, outputPath string, modTime time.Time) string {
-	return inputPath + "->" + outputPath + "@" + modTime.String()
+var versionHashCache string = ""
+
+func versionHash() string {
+	if versionHashCache != "" {
+		return versionHashCache
+	}
+
+	exe, _ := os.Executable()
+	f, _ := os.Open(exe)
+	defer f.Close()
+
+	h := sha256.New()
+	io.Copy(h, f)
+
+	fileHash := fmt.Sprintf("%x\n", h.Sum(nil))
+	versionHashCache = fileHash
+	return fileHash
+}
+
+func newInOutModKey(
+	versionHash string,
+	inputPath string,
+	outputPath string,
+	modTime time.Time,
+) string {
+	return versionHash + ":" + inputPath + "->" + outputPath + "@" + modTime.String()
 }
