@@ -71,8 +71,10 @@ func versionHash() string {
 	exe, _ := os.Executable()
 	b, _ := os.ReadFile(exe)
 
+	// xxh3 is extremely fast, so useful to use for caching large items like
+	// creating a file hash for a version.
 	fileHash := xxh3.Hash(b)
-	formattedHash := strconv.FormatUint(fileHash, 10)
+	formattedHash := strconv.FormatUint(fileHash, 16)
 
 	versionHashCache = formattedHash
 	return formattedHash
