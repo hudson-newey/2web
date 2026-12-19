@@ -3,8 +3,8 @@ package debugjson
 import (
 	"fmt"
 	"hudson-newey/2web/src/cli"
+	"hudson-newey/2web/src/content/component"
 	jsonFile "hudson-newey/2web/src/content/json"
-	"hudson-newey/2web/src/content/page"
 	"hudson-newey/2web/src/debugger"
 	"strings"
 )
@@ -13,9 +13,8 @@ func GenerateDebugJson() {
 	file := jsonFile.JsonFile{}
 	file.AddContent(debuggerInfoString())
 
-	pageModel := page.Page{
-		Html: &file,
-	}
+	pageModel := component.NewPage()
+	pageModel.SetHtmlContent(&file)
 
 	outPath := cli.GetEnvVars().DebugOverride
 	pageModel.WriteHtml(outPath)

@@ -1,25 +1,22 @@
 package nodes
 
 import (
-	"errors"
 	"fmt"
+	"strings"
+
 	lexer "hudson-newey/2web/src/compiler/2-lexer"
 	"hudson-newey/2web/src/compiler/2-lexer/lexeme"
 	"hudson-newey/2web/src/compiler/4-parser/scanners"
+	"hudson-newey/2web/src/content/component"
 	"hudson-newey/2web/src/content/css"
 	"hudson-newey/2web/src/content/html"
 	"hudson-newey/2web/src/content/javascript"
-	"hudson-newey/2web/src/content/page"
 	twoscript "hudson-newey/2web/src/content/twoScript"
-	"hudson-newey/2web/src/models"
-	"os"
-	"path/filepath"
 	"regexp"
-	"strings"
 )
 
 // import importName from "importPath";
-func NewscriptImportNode(lexNodes []*lexer.LexNode) *scriptImportNode {
+func NewscriptImportNode(lexNodes []*lexer.LexNode) *ScriptImportNode {
 	importNameNode, err := scanners.NthToken(lexNodes, lexeme.CompiledScriptSource, 1)
 	importNameNode.Content = strings.TrimSpace(importNameNode.Content)
 	if err != nil {
@@ -33,66 +30,118 @@ func NewscriptImportNode(lexNodes []*lexer.LexNode) *scriptImportNode {
 		panic(err)
 	}
 
-	return &scriptImportNode{
-		importName: strings.TrimSpace(importNameNode.Content),
-		importPath: strings.TrimSpace(importPathNode.Content),
+	return &ScriptImportNode{
+		ImportName: strings.TrimSpace(importNameNode.Content),
+		ImportPath: strings.TrimSpace(importPathNode.Content),
 	}
 }
 
-type scriptImportNode struct {
-	// What was the alias that the import was given?
-	importName string
+// ScriptImportNode represents a fragment import statement inside of a
+// "<script compiled>" block.
+//
+// The node itself is pure data: resolving and compiling the imported fragment
+// is performed by the pipeline (which attaches the compiled fragment to the
+// Resolved field), and this node only splices the resolved markup into the
+// importing document during templating.
+type ScriptImportNode struct {
+	// The alias that the import was given.
+	// The fragment is spliced into the document everywhere the selector
+	// "<ImportName />" appears.
+	ImportName string
 
-	// What is the path of the import?
-	importPath string
+	// The path of the imported fragment, relative to the importing document.
+	ImportPath string
+
+	// The compiled fragment, attached by the pipeline's import resolution
+	// step before templating runs.
+	Resolved *component.Fragment
 
 	children AbstractSyntaxTree
 }
 
-func (m *scriptImportNode) Type() string {
+func (m *ScriptImportNode) Type() string {
 	return "importNode"
 }
 
-func (m *scriptImportNode) Children() AbstractSyntaxTree {
+func (m *ScriptImportNode) Children() AbstractSyntaxTree {
 	return m.children
 }
 
-func (m *scriptImportNode) MarkupContent() string {
+func (m *ScriptImportNode) MarkupContent() string {
 	return ""
 }
 
-func (m *scriptImportNode) Content(page *page.Page, _ast AbstractSyntaxTree) NodeContent {
-	// Check that the imported path really exists.
-	hostDirectory := filepath.Dir(page.InputPath)
-	componentPath := filepath.Join(hostDirectory, m.importPath)
-	componentContent, err := os.ReadFile(componentPath)
-	if errors.Is(err, os.ErrNotExist) {
-		msg := fmt.Sprintf("error importing file. Could not find file: '%s'", m.importPath)
-		pageErr := models.NewError(msg, page.InputPath, lexer.Position{})
-		page.Errors.AddError(&pageErr)
+func (m *ScriptImportNode) Content(page *component.Page, _ast AbstractSyntaxTree) NodeContent {
+	if m.Resolved == nil {
+		// The pipeline did not resolve this import. This should never happen
+		// (the pipeline resolves every import before templating), but we
+		// fail soft by leaving the document untouched.
+		return emptyNodeContent()
 	}
 
-	// Replace all of the selectors with the components content.
-	selector := fmt.Sprintf("<%s />", m.importName)
-	HtmlContent := strings.ReplaceAll(page.Html.Content, selector, string(componentContent))
+	// Replace all of the selectors with the compiled fragment's content.
+	selector := fmt.Sprintf("<%s />", m.ImportName)
+	HtmlContent := strings.ReplaceAll(page.Html.Content, selector, m.Resolved.Html.Content)
+
+	// Propagate the fragment's compiler errors to the importing document.
+	// Note that this does not register the errors globally (see
+	// ComponentErrors); the pipeline registers errors globally once, when
+	// compiling a page.
+	page.Errors.MergeErrors(m.Resolved.Errors)
 
 	return NodeContent{
 		HtmlContent:      html.FromContent(HtmlContent),
-		JsContent:        javascript.NewJsFile(),
-		CssContent:       css.NewCssFile(),
-		TwoScriptContent: twoscript.NewTwoScriptFile(),
+		JsContent:        javascript.FromContent(joinJsContents(m.Resolved.JavaScript)),
+		CssContent:       css.FromContent(joinCssContents(m.Resolved.Css)),
+		TwoScriptContent: twoscript.FromContent(joinTwoScriptContents(m.Resolved.TwoScript)),
 	}
 }
 
-func (m *scriptImportNode) AddChild(child Node) {
+func (m *ScriptImportNode) AddChild(child Node) {
 	m.children = append(m.children, child)
 }
 
-func (m *scriptImportNode) RemoveChild(child Node) {
+func (m *ScriptImportNode) RemoveChild(child Node) {
 	for i, c := range m.children {
 		if c == child {
 			m.children = append(m.children[:i], m.children[i+1:]...)
 			return
 		}
 	}
+}
+
+func emptyNodeContent() NodeContent {
+	return NodeContent{
+		HtmlContent:      html.FromContent(""),
+		JsContent:        javascript.NewJsFile(),
+		CssContent:       css.NewCssFile(),
+		TwoScriptContent: twoscript.NewTwoScriptFile(),
+	}
+}
+
+func joinJsContents(files []*javascript.JSFile) string {
+	var contentSb strings.Builder
+	for _, file := range files {
+		contentSb.WriteString(file.Content)
+	}
+
+	return contentSb.String()
+}
+
+func joinCssContents(files []*css.CSSFile) string {
+	var contentSb strings.Builder
+	for _, file := range files {
+		contentSb.WriteString(file.Content)
+	}
+
+	return contentSb.String()
+}
+
+func joinTwoScriptContents(files []*twoscript.TwoScriptFile) string {
+	var contentSb strings.Builder
+	for _, file := range files {
+		contentSb.WriteString(file.Content)
+	}
+
+	return contentSb.String()
 }

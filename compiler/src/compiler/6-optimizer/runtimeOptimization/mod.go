@@ -1,9 +1,9 @@
 package runtimeOptimization
 
 import (
-	"hudson-newey/2web/src/content/page"
+	"hudson-newey/2web/src/content/component"
 )
 
-func InjectRuntimeOptimizations(page *page.Page) {
+func InjectRuntimeOptimizations(page *component.Page) {
 	injectContainerOptimizations(page)
 }

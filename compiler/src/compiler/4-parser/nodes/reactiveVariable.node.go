@@ -6,10 +6,10 @@ import (
 	lexer "hudson-newey/2web/src/compiler/2-lexer"
 	"hudson-newey/2web/src/compiler/2-lexer/lexeme"
 	"hudson-newey/2web/src/compiler/4-parser/scanners"
+	"hudson-newey/2web/src/content/component"
 	"hudson-newey/2web/src/content/css"
 	"hudson-newey/2web/src/content/document/documentErrors"
 	"hudson-newey/2web/src/content/javascript"
-	"hudson-newey/2web/src/content/page"
 	twoscript "hudson-newey/2web/src/content/twoScript"
 	"hudson-newey/2web/src/models"
 	"slices"
@@ -54,7 +54,7 @@ func (m *reactiveVariableNode) MarkupContent() string {
 	return ""
 }
 
-func (m *reactiveVariableNode) Content(page *page.Page, ast AbstractSyntaxTree) NodeContent {
+func (m *reactiveVariableNode) Content(page *component.Page, ast AbstractSyntaxTree) NodeContent {
 	if !cli.GetArgs().NoReactivity {
 		// TODO: This should be a non-mutative operation
 		m.compileReactivity(page, ast)
@@ -278,7 +278,7 @@ func (m *reactiveVariableNode) reactivityLevel(ast AbstractSyntaxTree) reactivit
 	return unused
 }
 
-func (m *reactiveVariableNode) compileReactivity(pageModel *page.Page, ast AbstractSyntaxTree) {
+func (m *reactiveVariableNode) compileReactivity(pageModel *component.Page, ast AbstractSyntaxTree) {
 	reactivityLevel := m.reactivityLevel(ast)
 
 	// short circuit fast if not used
@@ -334,7 +334,7 @@ func (m *reactiveVariableNode) compileReactivity(pageModel *page.Page, ast Abstr
 }
 
 func (m *reactiveVariableNode) compileReactiveVar(
-	pageModel *page.Page,
+	pageModel *component.Page,
 	ast AbstractSyntaxTree,
 ) {
 	events := m.dependentEvents(ast)
@@ -389,7 +389,7 @@ func (m *reactiveVariableNode) compileReactiveVar(
 }
 
 func (m *reactiveVariableNode) compileAssignmentVar(
-	pageModel *page.Page,
+	pageModel *component.Page,
 	ast AbstractSyntaxTree,
 ) {
 	events := m.dependentEvents(ast)
@@ -429,7 +429,7 @@ func (m *reactiveVariableNode) compileAssignmentVar(
 }
 
 func (m *reactiveVariableNode) compileStaticPropVar(
-	pageModel *page.Page,
+	pageModel *component.Page,
 	ast AbstractSyntaxTree,
 ) {
 	props := m.dependentProps(ast)
@@ -449,7 +449,7 @@ func (m *reactiveVariableNode) compileStaticPropVar(
 }
 
 func (m *reactiveVariableNode) compileStatic(
-	pageModel *page.Page,
+	pageModel *component.Page,
 	ast AbstractSyntaxTree,
 ) {
 	props := m.dependentProps(ast)

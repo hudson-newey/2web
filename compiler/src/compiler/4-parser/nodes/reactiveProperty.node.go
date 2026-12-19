@@ -5,9 +5,9 @@ import (
 	lexer "hudson-newey/2web/src/compiler/2-lexer"
 	"hudson-newey/2web/src/compiler/2-lexer/lexeme"
 	"hudson-newey/2web/src/compiler/4-parser/scanners"
+	"hudson-newey/2web/src/content/component"
 	"hudson-newey/2web/src/content/css"
 	"hudson-newey/2web/src/content/javascript"
-	"hudson-newey/2web/src/content/page"
 	twoscript "hudson-newey/2web/src/content/twoScript"
 	"slices"
 	"strings"
@@ -63,7 +63,7 @@ func (m *reactivePropertyNode) MarkupContent() string {
 	return m.markupContent
 }
 
-func (m *reactivePropertyNode) Content(page *page.Page, _ast AbstractSyntaxTree) NodeContent {
+func (m *reactivePropertyNode) Content(page *component.Page, _ast AbstractSyntaxTree) NodeContent {
 	return NodeContent{
 		HtmlContent:      page.Html,
 		JsContent:        javascript.NewJsFile(),
@@ -85,7 +85,7 @@ func (m *reactivePropertyNode) RemoveChild(child Node) {
 	}
 }
 
-func (m *reactivePropertyNode) selector(pageModel *page.Page) string {
+func (m *reactivePropertyNode) selector(pageModel *component.Page) string {
 	if m.allocatedSelector != "" {
 		return m.allocatedSelector
 	}

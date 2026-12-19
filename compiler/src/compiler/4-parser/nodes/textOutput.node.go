@@ -5,7 +5,7 @@ import (
 	lexer "hudson-newey/2web/src/compiler/2-lexer"
 	"hudson-newey/2web/src/compiler/2-lexer/lexeme"
 	"hudson-newey/2web/src/compiler/4-parser/scanners"
-	"hudson-newey/2web/src/content/page"
+	"hudson-newey/2web/src/content/component"
 )
 
 func NewTextOutputNode(lexNodes []*lexer.LexNode) *textOutputNode {
@@ -53,7 +53,7 @@ func (m *textOutputNode) MarkupContent() string {
 	return ""
 }
 
-func (m *textOutputNode) Content(page *page.Page, ast AbstractSyntaxTree) NodeContent {
+func (m *textOutputNode) Content(page *component.Page, ast AbstractSyntaxTree) NodeContent {
 	// A kinda cool solution which lets us re-use the reactive prop content
 	// which hooks up event listeners, etc...
 	return m.reactiveProp.Content(page, ast)

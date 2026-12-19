@@ -3,6 +3,9 @@ package builder
 import (
 	"hudson-newey/2web/src/builder/cache"
 	"hudson-newey/2web/src/cli"
+	"hudson-newey/2web/src/compiler/pipeline"
+	"hudson-newey/2web/src/content/assets"
+	"hudson-newey/2web/src/content/component"
 	"hudson-newey/2web/src/site"
 )
 
@@ -37,7 +40,16 @@ func compileAndWritePage(inputPath string, outputPath string) {
 		}
 	}
 
-	compiledPage, err := BuildToPage(inputPath, true)
+	data := getContent(inputPath)
+
+	var compiledPage component.Page
+	var err error
+	if assets.IsStaticAsset(inputPath) {
+		compiledPage = buildFromBinary(inputPath, data)
+	} else {
+		compiledPage, err = pipeline.BuildPage(inputPath, string(data))
+	}
+
 	if err != nil && production {
 		// Compiler errors should not be ignored in production builds, otherwise, we
 		// start shipping compiler errors to end users, which does not look good.
